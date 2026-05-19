@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Gift Card Giveaway</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #131921, #232f3e);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .content h1 {
+      font-size: 55px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .content h1 span {
+      color: #ff9900;
+    }
+
+    .content p {
+      color: #d6d6d6;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.08);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ff9900;
+      color: black;
+      text-decoration: none;
+      padding: 16px 35px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(255,153,0,0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #ffad29;
+    }
+
+    .card-box {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .gift-card {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(135deg, #ff9900, #ffb84d);
+      padding: 35px;
+      border-radius: 25px;
+      color: black;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      top: -80px;
+      right: -80px;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    .amount {
+      font-size: 65px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+    }
+
+    .users {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #d6d6d6;
+      font-size: 15px;
+    }
+
+    .avatars {
+      display: flex;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #232f3e;
+      margin-left: -10px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .avatar:nth-child(1) {
+      background-image: url('https://i.pravatar.cc/100?img=1');
+    }
+
+    .avatar:nth-child(2) {
+      background-image: url('https://i.pravatar.cc/100?img=2');
+    }
+
+    .avatar:nth-child(3) {
+      background-image: url('https://i.pravatar.cc/100?img=3');
+    }
+
+    .countdown {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #ffb84d;
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    @media(max-width: 768px) {
+      .content h1 {
+        font-size: 42px;
+      }
+
+      .amount {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="content">
+      <h1>Win an <span>Amazon</span><br> Gift Card Today</h1>
+
+      <p>
+        Participate in our limited-time promotional campaign for a chance to receive an Amazon gift card reward. Fast registration and mobile-friendly access.
+      </p>
+
+      <div class="features">
+        <div class="feature">✔ Fast Access</div>
+        <div class="feature">✔ Mobile Friendly</div>
+        <div class="feature">✔ Secure Registration</div>
+        <div class="feature">✔ Limited Time Offer</div>
+      </div>
+
+      <a href="#" class="btn" id="claimBtn">Claim Now</a>
+
+      <div class="countdown">
+        Offer expires in: <span id="timer">05:00</span>
+      </div>
+
+      <div class="users">
+        <div class="avatars">
+          <div class="avatar"></div>
+          <div class="avatar"></div>
+          <div class="avatar"></div>
+        </div>
+
+        <span>2,300+ users joined today</span>
+      </div>
+
+      <div class="note">
+        Disclaimer: This promotional landing page is an independent marketing template and is not affiliated with or endorsed by Amazon.
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="gift-card">
+        <div class="logo">amazon</div>
+
+        <div class="amount">$100</div>
+
+        <div class="subtitle">
+          Gift Card Reward
+        </div>
+
+        <div class="bottom">
+          <span>Valid Online</span>
+          <span>2026 Edition</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('claimBtn');
+
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      // Replace with your CPA link
+      window.location.href = 'https://smrturl.co/a/sa1758827e2/19630?s1=';
+    });
+
+    let time = 300;
+
+    const timer = document.getElementById('timer');
+
+    setInterval(() => {
+      let minutes = Math.floor(time / 60);
+      let seconds = time % 60;
+
+      seconds = seconds < 10 ? '0' + seconds : seconds;
+
+      timer.innerHTML = `${minutes}:${seconds}`;
+
+      if(time > 0) {
+        time--;
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
+
